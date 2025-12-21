@@ -1,0 +1,48 @@
+version: '3.8'
+
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: phone_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: phone_app
+      MYSQL_USER: phone_user
+      MYSQL_PASSWORD: phone_pass
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "3306:3306"
+
+
+  api:
+    build: ./api
+    container_name: phone_api
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_USER: phone_user
+      DB_PASSWORD: phone_pass
+      DB_NAME: phone_app
+      PORT: 3000
+    depends_on:
+      - db
+    ports:
+      - "3000:3000"
+
+
+  frontend:
+    build: ./frontend
+    container_name: phone_frontend
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+
+volumes:
+  db_data:

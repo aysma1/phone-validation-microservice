@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Telefon Doğrulama Kayıt</title>
+        <style>
+            body{font-family:Arial,Helvetica,sans-serif;padding:20px}
+            label{display:block;margin-top:8px}
+            input{padding:6px;width:300px}
+            button{margin-top:12px;padding:8px 12px}
+            .message{margin-top:12px;font-weight:bold}
+            table{margin-top:16px;border-collapse:collapse;width:100%}
+            th,td{border:1px solid #ddd;padding:8px}
+        </style>
+    </head>
+    <body>
+        <h1>Telefon Numarası Doğrulama ve Kayıt</h1>
+        <form id="regForm">
+            <label>Ad Soyad
+                <input id="name" type="text" required />
+            </label>
+            <label>E-posta
+                <input id="email" type="email" required />
+            </label>
+            <label>Telefon (6 basamak)
+                <input id="phone" type="text" pattern="\d{6}" maxlength="6" required />
+            </label>
+            <button type="submit">Gönder</button>
+        </form>
+        <div class="message" id="message"></div>
+
+        <h2>Son Kayıtlar (maks 20)</h2>
+        <div id="recent"></div>
+
+        <script src="/app.js"></script>
+    </body>
+</html>
